@@ -1,0 +1,8 @@
+node_modules/
+eval/out/
+*.bak
+*.bak-*
+*.bak.*
+.caveman-mode
+.caveman-install.lock
+.DS_Store

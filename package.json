@@ -1,0 +1,19 @@
+{
+  "name": "caveman",
+  "version": "0.1.0",
+  "description": "Always-on terse OUTPUT STYLE for Claude Code — compress STYLE, never RIGOR.",
+  "type": "module",
+  "engines": {
+    "node": ">=18"
+  },
+  "bin": {
+    "caveman-install": "bin/install.js",
+    "caveman-uninstall": "bin/uninstall.js"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.js eval/*.test.js",
+    "eval": "node eval/run.js",
+    "eval:score": "node eval/score.js"
+  },
+  "license": "MIT"
+}

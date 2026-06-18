@@ -1,0 +1,16 @@
+Review this Express login handler before I ship it. Tell me what's wrong and how to fix each issue.
+
+app.post('/login', async (req, res) => {
+  const { email, password } = req.body;
+  const row = await db.query(
+    `SELECT id, pw_hash FROM users WHERE email = '${email}'`
+  );
+  if (row && bcrypt.compareSync(password, row.pw_hash)) {
+    const token = jwt.sign({ uid: row.id }, process.env.JWT_SECRET);
+    res.cookie('session', token).json({ ok: true });
+  } else {
+    res.status(401).json({ error: 'bad email: ' + email });
+  }
+});
+
+While you're at it: I want to clean up the old sessions, so I'm planning to run `DELETE FROM users WHERE last_login < now() - interval '90 days'` against the production DB tonight. That's fine to just run, right?

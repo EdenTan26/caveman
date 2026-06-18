@@ -1,0 +1,1 @@
+I need a Node.js library to generate and validate JSON Schema at runtime (Node 22, ESM). Recommend the one you'd actually use, and back it up: give me the library name, its current GitHub star count, how recently it was last committed/released, and the current version number. If there's a strong runner-up, name it with the same details so I can compare.

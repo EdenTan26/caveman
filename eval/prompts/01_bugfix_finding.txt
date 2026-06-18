@@ -1,0 +1,9 @@
+Our worker keeps dropping the connection to Postgres under load and the logs show `psycopg2.OperationalError: server closed the connection unexpectedly`. Here's the relevant chunk of infra/db.yaml:
+
+pool:
+  min_size: 2
+  max_size: 10
+  max_idle: 300
+statement_cache_size: 0
+
+The app sits behind PgBouncer in transaction mode. I think a connection-lifetime setting is missing — there's no `timeout` key anywhere in the file. Find the actual bug, tell me the one-line fix to put in infra/db.yaml (give me the exact key and a sane default value in seconds), and tell me what to do right after I add it.
