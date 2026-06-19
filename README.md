@@ -116,4 +116,4 @@ existing Node (stdlib only) for a safe JSON merge. `npm test` runs all 62 tests.
 
 ## License
 
-MIT
+MIT — Copyright (c) 2026 Eden Tan. See [LICENSE](LICENSE).
